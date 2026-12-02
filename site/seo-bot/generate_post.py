@@ -9,6 +9,7 @@ temporary 503 high-demand spikes gracefully.
 import datetime
 import json
 import os
+import signal
 import time
 from pathlib import Path
 from google import genai
@@ -26,11 +27,11 @@ PRO_URL = os.environ.get(
     "https://buy.polar.sh/polar_cl_ZrtT6HfT7lacoJzq0ZcwlAwER8efMrDjo4kCJ3gnXCZ",
 )
 
-PRIMARY_MODEL = os.environ.get("CADFLOW_GEMINI_MODEL", "gemini-4-hydrogen")
+PRIMARY_MODEL = os.environ.get("CADFLOW_GEMINI_MODEL", "gemini-3.5-flash-lite")
 FALLBACK_MODELS = [
     PRIMARY_MODEL,
-    "gemini-3.5-flash-lite",
     "gemini-3.1-flash-lite",
+    "gemini-4-hydrogen",
     "gemini-4-argon",
 ]
 
@@ -66,26 +67,38 @@ Rules:
 """.strip()
 
 
+def _alarm_handler(_signum, _frame):
+    raise TimeoutError("Model call exceeded 45-second hard deadline.")
+
+
 def generate_with_fallback(client: genai.Client, prompt: str) -> tuple[str, str]:
     seen = set()
     candidates = [m for m in FALLBACK_MODELS if not (m in seen or seen.add(m))]
     last_error: Exception | None = None
+    has_sigalrm = hasattr(signal, "SIGALRM")
 
     for model_name in candidates:
         try:
             print(f"Generating draft with {model_name}...", flush=True)
+            if has_sigalrm:
+                signal.signal(signal.SIGALRM, _alarm_handler)
+                signal.alarm(45)
             interaction = client.interactions.create(
                 model=model_name,
                 system_instruction=SYSTEM_INSTRUCTION,
                 input=prompt,
                 store=False,
-                timeout=40.0,
+                timeout=35.0,
             )
+            if has_sigalrm:
+                signal.alarm(0)
             text = (interaction.output_text or "").strip()
             if text:
                 return text, model_name
             raise RuntimeError(f"Model {model_name} returned empty output_text.")
         except Exception as exc:
+            if has_sigalrm:
+                signal.alarm(0)
             last_error = exc
             print(f"Warning: {model_name} failed: {exc}", flush=True)
             time.sleep(2)
