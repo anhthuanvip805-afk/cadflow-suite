@@ -1,13 +1,15 @@
 """Automated SEO tutorial generator for CADFlow Suite.
 
 Uses the current Google GenAI Python SDK (`google-genai >= 3.5.0`) and the
-Interactions API with `gemini-4-hydrogen` (upgraded from legacy/deprecated
-`gemini-2.5-*` models).
+Interactions API with automatic retry and fallback across current Gemini models
+(`gemini-4-hydrogen` -> `gemini-3.5-flash-lite` -> `gemini-4-argon`) to handle
+temporary 503 high-demand spikes gracefully.
 """
 
 import datetime
 import json
 import os
+import time
 from pathlib import Path
 from google import genai
 
@@ -23,7 +25,13 @@ PRO_URL = os.environ.get(
     "CADFLOW_PRO_URL",
     "https://buy.polar.sh/polar_cl_ZrtT6HfT7lacoJzq0ZcwlAwER8efMrDjo4kCJ3gnXCZ",
 )
-GEMINI_MODEL = os.environ.get("CADFLOW_GEMINI_MODEL", "gemini-4-hydrogen")
+
+PRIMARY_MODEL = os.environ.get("CADFLOW_GEMINI_MODEL", "gemini-4-hydrogen")
+FALLBACK_MODELS = [
+    PRIMARY_MODEL,
+    "gemini-3.5-flash-lite",
+    "gemini-4-argon",
+]
 
 SYSTEM_INSTRUCTION = (
     "You are a senior CAD/BIM automation engineer writing practical, accurate "
@@ -57,6 +65,34 @@ Rules:
 """.strip()
 
 
+def generate_with_fallback(client: genai.Client, prompt: str) -> tuple[str, str]:
+    seen = set()
+    candidates = [m for m in FALLBACK_MODELS if not (m in seen or seen.add(m))]
+    last_error: Exception | None = None
+
+    for model_name in candidates:
+        for attempt in range(1, 3):
+            try:
+                print(f"Generating draft with {model_name} (attempt {attempt})...")
+                interaction = client.interactions.create(
+                    model=model_name,
+                    system_instruction=SYSTEM_INSTRUCTION,
+                    input=prompt,
+                    store=False,
+                )
+                text = (interaction.output_text or "").strip()
+                if text:
+                    return text, model_name
+                raise RuntimeError(f"Model {model_name} returned empty output_text.")
+            except Exception as exc:
+                last_error = exc
+                print(f"Warning: {model_name} attempt {attempt} failed: {exc}")
+                if attempt < 2:
+                    time.sleep(5 * attempt)
+
+    raise RuntimeError(f"All Gemini models failed. Last error: {last_error}")
+
+
 def main() -> None:
     topics = json.loads(TOPICS_FILE.read_text(encoding="utf-8"))
     next_topic = next((t for t in topics if t.get("status") == "pending"), None)
@@ -65,18 +101,8 @@ def main() -> None:
         print("No pending topics left in topics.json.")
         return
 
-    # Client reads GEMINI_API_KEY from environment automatically
     client = genai.Client()
-    interaction = client.interactions.create(
-        model=GEMINI_MODEL,
-        system_instruction=SYSTEM_INSTRUCTION,
-        input=build_prompt(next_topic),
-        store=False,
-    )
-
-    body = (interaction.output_text or "").strip()
-    if not body:
-        raise RuntimeError("Gemini API returned empty output_text.")
+    body, used_model = generate_with_fallback(client, build_prompt(next_topic))
 
     today = datetime.date.today().isoformat()
     title = next_topic["keyword"].strip().capitalize()
@@ -106,8 +132,9 @@ draft: false
 
     next_topic["status"] = "drafted"
     next_topic["drafted_date"] = today
+    next_topic["model_used"] = used_model
     TOPICS_FILE.write_text(json.dumps(topics, indent=2) + "\n", encoding="utf-8")
-    print(f"Generated SEO tutorial draft: {output_file}")
+    print(f"Generated SEO tutorial draft using {used_model}: {output_file}")
 
 
 if __name__ == "__main__":
