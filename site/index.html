@@ -551,6 +551,29 @@
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Lightweight funnel event tracking via GoatCounter (zero cookies, zero PII)
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest('a[data-polar-checkout]');
+      if (!link || !window.goatcounter || !window.goatcounter.count) return;
+      var href = link.getAttribute('href') || '';
+      var ev = 'click-checkout';
+      if (href.indexOf('ZmYEsLtUdXD0iG3YfTDSZEliBLfMzi7gvAoh91e3Gvt') !== -1) ev = 'click-lite-0';
+      else if (href.indexOf('ZrtT6HfT7lacoJzq0ZcwlAwER8efMrDjo4kCJ3gnXCZ') !== -1) ev = 'click-pro-39';
+      else if (href.indexOf('JQWLoF5D9Bk1NJIxOUCNAeVLumMOkR6aWLra60vBNGG') !== -1) ev = 'click-team-129';
+      window.goatcounter.count({ path: ev, title: 'Checkout Click: ' + ev, event: true });
+    });
+
+    var demoVideo = document.querySelector('#demo video');
+    if (demoVideo) {
+      var playTracked = false;
+      demoVideo.addEventListener('play', function () {
+        if (playTracked || !window.goatcounter || !window.goatcounter.count) return;
+        playTracked = true;
+        window.goatcounter.count({ path: 'play-demo-45s', title: 'Played 45s AutoCAD Demo', event: true });
+      });
+    }
   </script>
+  <script data-goatcounter="https://cadflow-suite.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

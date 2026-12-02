@@ -198,6 +198,7 @@ function pageShell({ title, description, canonicalPath, homeHref, blogHref, cont
   <footer class="border-t border-cad-border/70 py-8 text-center text-xs text-slate-500">
     &copy; ${new Date().getFullYear()} CADFlow Suite • <a href="${homeHref}" class="hover:text-slate-300">Home</a> • <a href="${blogHref}" class="hover:text-slate-300">AutoCAD Tutorials</a>
   </footer>
+  <script data-goatcounter="https://cadflow-suite.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
 `;
