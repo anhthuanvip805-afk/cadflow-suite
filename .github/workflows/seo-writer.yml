@@ -30,10 +30,10 @@ jobs:
       - name: Install current Google GenAI SDK (>= 3.5.0)
         run: pip install -U "google-genai>=3.5.0"
 
-      - name: Generate SEO tutorial draft via Gemini 4 Hydrogen
+      - name: Generate SEO tutorial draft via Gemini API
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python site/seo-bot/generate_post.py
+        run: python -u site/seo-bot/generate_post.py
 
       - name: Rebuild static HTML blog and sitemap.xml
         run: node site/seo-bot/build_blog.mjs

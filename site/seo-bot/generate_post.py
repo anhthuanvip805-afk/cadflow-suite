@@ -30,6 +30,7 @@ PRIMARY_MODEL = os.environ.get("CADFLOW_GEMINI_MODEL", "gemini-4-hydrogen")
 FALLBACK_MODELS = [
     PRIMARY_MODEL,
     "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
     "gemini-4-argon",
 ]
 
@@ -71,24 +72,23 @@ def generate_with_fallback(client: genai.Client, prompt: str) -> tuple[str, str]
     last_error: Exception | None = None
 
     for model_name in candidates:
-        for attempt in range(1, 3):
-            try:
-                print(f"Generating draft with {model_name} (attempt {attempt})...")
-                interaction = client.interactions.create(
-                    model=model_name,
-                    system_instruction=SYSTEM_INSTRUCTION,
-                    input=prompt,
-                    store=False,
-                )
-                text = (interaction.output_text or "").strip()
-                if text:
-                    return text, model_name
-                raise RuntimeError(f"Model {model_name} returned empty output_text.")
-            except Exception as exc:
-                last_error = exc
-                print(f"Warning: {model_name} attempt {attempt} failed: {exc}")
-                if attempt < 2:
-                    time.sleep(5 * attempt)
+        try:
+            print(f"Generating draft with {model_name}...", flush=True)
+            interaction = client.interactions.create(
+                model=model_name,
+                system_instruction=SYSTEM_INSTRUCTION,
+                input=prompt,
+                store=False,
+                timeout=40.0,
+            )
+            text = (interaction.output_text or "").strip()
+            if text:
+                return text, model_name
+            raise RuntimeError(f"Model {model_name} returned empty output_text.")
+        except Exception as exc:
+            last_error = exc
+            print(f"Warning: {model_name} failed: {exc}", flush=True)
+            time.sleep(2)
 
     raise RuntimeError(f"All Gemini models failed. Last error: {last_error}")
 
