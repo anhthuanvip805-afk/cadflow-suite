@@ -40,5 +40,5 @@ On a typical 40-drawing MEP submittal set, `CF_BATCHCLEAN` completes in roughly 
 
 ### Ready to Skip the Repetitive Clicks?
 
-* **Try Free (Lite Edition):** Handle single drawings immediately with zero setup — [Download CADFlow Lite ($0)](https://yourstore.lemonsqueezy.com/buy/cadflow-lite-uuid)
-* **Go Batch (Pro Edition):** Process entire project folders in one click — [Get CADFlow Pro ($39 one-time)](https://yourstore.lemonsqueezy.com/buy/cadflow-pro-uuid)
+* **Try Free (Lite Edition):** Handle single drawings immediately with zero setup — [Download CADFlow Lite ($0)](https://buy.polar.sh/polar_cl_ZmYEsLtUdXD0iG3YfTDSZEliBLfMzi7gvAoh91e3Gvt)
+* **Go Batch (Pro Edition):** Process entire project folders in one click — [Get CADFlow Pro ($39 one-time)](https://buy.polar.sh/polar_cl_ZrtT6HfT7lacoJzq0ZcwlAwER8efMrDjo4kCJ3gnXCZ)

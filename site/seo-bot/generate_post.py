@@ -17,11 +17,11 @@ POSTS_DIR = SITE_ROOT / "content" / "posts"
 
 LITE_URL = os.environ.get(
     "CADFLOW_LITE_URL",
-    "https://yourstore.lemonsqueezy.com/buy/cadflow-lite-uuid",
+    "https://buy.polar.sh/polar_cl_ZmYEsLtUdXD0iG3YfTDSZEliBLfMzi7gvAoh91e3Gvt",
 )
 PRO_URL = os.environ.get(
     "CADFLOW_PRO_URL",
-    "https://yourstore.lemonsqueezy.com/buy/cadflow-pro-uuid",
+    "https://buy.polar.sh/polar_cl_ZrtT6HfT7lacoJzq0ZcwlAwER8efMrDjo4kCJ3gnXCZ",
 )
 GEMINI_MODEL = os.environ.get("CADFLOW_GEMINI_MODEL", "gemini-4-hydrogen")
 
