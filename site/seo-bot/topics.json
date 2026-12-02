@@ -20,7 +20,9 @@
     "keyword": "auto update excel table in autocad without breaking formatting",
     "pain_point": "DATALINK breaks table formatting, loses cell styles, and throws broken path errors across engineering revisions.",
     "cadflow_feature": "CF_XLSYNC (Two-Way Excel-CAD Table Sync)",
-    "status": "pending"
+    "status": "drafted",
+    "drafted_date": "2026-12-02",
+    "model_used": "gemini-3.5-flash-lite"
   },
   {
     "slug": "batch-renumber-title-block-sheets-autocad",
