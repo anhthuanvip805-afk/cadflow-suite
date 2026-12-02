@@ -1,0 +1,54 @@
+name: Auto Draft SEO Tutorial
+
+on:
+  schedule:
+    # 02:00 UTC = 09:00 Vietnam time (UTC+7), every Monday and Thursday
+    - cron: "0 2 * * 1,4"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  draft-article:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install current Google GenAI SDK (>= 3.5.0)
+        run: pip install -U "google-genai>=3.5.0"
+
+      - name: Generate SEO tutorial draft via Gemini 4 Hydrogen
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python site/seo-bot/generate_post.py
+
+      - name: Rebuild static HTML blog and sitemap.xml
+        run: node site/seo-bot/build_blog.mjs
+
+      - name: Open Pull Request for 2-minute human review
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: "content: add automated AutoCAD SEO tutorial draft"
+          branch: "auto-seo/new-draft"
+          delete-branch: true
+          title: "SEO Draft Ready for 2-Minute Review"
+          body: |
+            Automated AutoCAD SEO tutorial drafted from `site/seo-bot/topics.json` using `gemini-4-hydrogen` and compiled into static HTML + `sitemap.xml`.
+
+            **Pre-Merge Checklist (2 minutes):**
+            - [ ] Verify all AutoCAD command names and steps are accurate
+            - [ ] Optionally embed 1 real AutoCAD screenshot or 6-second GIF from CADFlow Suite
+            - [ ] Click **Merge** to publish automatically on Cloudflare Pages / GitHub Pages

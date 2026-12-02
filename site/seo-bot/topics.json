@@ -1,0 +1,88 @@
+[
+  {
+    "slug": "batch-purge-audit-multiple-dwg-files-autocad",
+    "keyword": "how to batch purge and audit multiple dwg files in autocad",
+    "pain_point": "Cleaning 30-50 DWG files manually takes over an hour and bloats file size with orphaned RegApps.",
+    "cadflow_feature": "CF_BATCHCLEAN (Batch DWG Cleaner)",
+    "status": "published",
+    "drafted_date": "2026-12-02"
+  },
+  {
+    "slug": "standardize-autocad-layers-automatically",
+    "keyword": "convert and map autocad layers to company standard automatically",
+    "pain_point": "Subcontractor drawings arrive with 100+ messy layers that violate company CAD standards.",
+    "cadflow_feature": "CF_LAYMAP (JSON Layer Mapping Standardizer)",
+    "status": "published",
+    "drafted_date": "2026-12-02"
+  },
+  {
+    "slug": "sync-excel-table-to-autocad-two-way",
+    "keyword": "auto update excel table in autocad without breaking formatting",
+    "pain_point": "DATALINK breaks table formatting, loses cell styles, and throws broken path errors across engineering revisions.",
+    "cadflow_feature": "CF_XLSYNC (Two-Way Excel-CAD Table Sync)",
+    "status": "pending"
+  },
+  {
+    "slug": "batch-renumber-title-block-sheets-autocad",
+    "keyword": "how to automatically renumber title blocks in autocad layouts",
+    "pain_point": "Inserting one new sheet forces engineers to manually edit 30+ sheet number attributes across layouts.",
+    "cadflow_feature": "CF_PLOTNUM (Title-Block Numbering & Batch PDF)",
+    "status": "pending"
+  },
+  {
+    "slug": "fix-bloated-autocad-dwg-file-size-regapps",
+    "keyword": "why is my autocad dwg file so huge and how to purge regapps",
+    "pain_point": "Hidden Registered Applications (RegApps) bloat simple 2D drawings from 1 MB to 25+ MB and cause lag.",
+    "cadflow_feature": "CF_CLEAN / CF_BATCHCLEAN (Deep RegApp Purge)",
+    "status": "pending"
+  },
+  {
+    "slug": "delete-zero-length-lines-empty-text-autocad",
+    "keyword": "remove zero length lines and empty text objects in autocad",
+    "pain_point": "Invisible empty DBText/MText and zero-length lines clutter selection sets and prevent layers from purging.",
+    "cadflow_feature": "CF_CLEAN (Junk Entity Scrubber)",
+    "status": "pending"
+  },
+  {
+    "slug": "export-autocad-table-to-excel-xlsx-fast",
+    "keyword": "export autocad table to excel xlsx without losing data",
+    "pain_point": "Native TABLEEXPORT only writes CSV files that break UTF-8 characters, commas, and numeric formatting.",
+    "cadflow_feature": "CF_XLSYNC (Zero-COM .xlsx Table Exporter)",
+    "status": "pending"
+  },
+  {
+    "slug": "batch-publish-autocad-layouts-single-pdf",
+    "keyword": "combine all autocad layouts into one multi page pdf automatically",
+    "pain_point": "Plotting 20+ layouts manually or fixing mismatched page setups wastes critical time before submittal deadlines.",
+    "cadflow_feature": "CF_PLOTNUM (Combined Multi-Page PDF Exporter)",
+    "status": "pending"
+  },
+  {
+    "slug": "clean-subcontractor-dwg-files-before-xref",
+    "keyword": "checklist to clean subcontractor dwg files before attaching as xref",
+    "pain_point": "Attaching uncleaned consultant DWGs as Xrefs spreads RegApp bloat and non-standard layers to your entire project.",
+    "cadflow_feature": "CF_BATCHCLEAN + CF_LAYMAP (Pre-Xref Cleanup Workflow)",
+    "status": "pending"
+  },
+  {
+    "slug": "autocad-2025-2026-net-8-plugin-migration-guide",
+    "keyword": "fix old autocad plugins not loading in autocad 2025 and 2026",
+    "pain_point": "Legacy .NET Framework 4.8 plugins crash or fail to load after upgrading offices to AutoCAD 2025/2026 (.NET 8).",
+    "cadflow_feature": "CADFlow Suite (Dual-Target net48 + net8.0 Native .bundle)",
+    "status": "pending"
+  },
+  {
+    "slug": "replace-autocad-laytrans-with-json-rules",
+    "keyword": "faster alternative to autocad laytrans for batch layer conversion",
+    "pain_point": "LAYTRANS requires interactive clicks per drawing and cannot process an entire project folder automatically.",
+    "cadflow_feature": "CF_LAYMAP (Batch JSON Layer Standardizer)",
+    "status": "pending"
+  },
+  {
+    "slug": "update-boq-schedules-excel-autocad-revisions",
+    "keyword": "keep bill of quantities table synced between excel and autocad",
+    "pain_point": "Copy-pasting revised BOQ spreadsheets as OLE objects blurs text on PDF plots and breaks revision control.",
+    "cadflow_feature": "CF_XLSYNC (Two-Way Linked Table Refresh)",
+    "status": "pending"
+  }
+]

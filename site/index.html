@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CADFlow Suite — AutoCAD Batch Automation Plugin (2021–2026)</title>
+  <meta name="description" content="Batch clean DWG files, standardize layers with JSON rules, sync Excel tables two-way, and automate title-block numbering inside AutoCAD 2021–2026." />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:title" content="CADFlow Suite — Stop Cleaning 40 AutoCAD Drawings One by One" />
+  <meta property="og:description" content="Batch DWG cleaner, JSON layer mapping, and two-way Excel-CAD sync for AutoCAD 2021–2026. One-time payment, offline ready." />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN (zero build step) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            cad: {
+              bg: '#141518',
+              surface: '#1E1F22',
+              card: '#26282D',
+              border: '#34373F',
+              accent: '#2563EB',
+              accentHover: '#1D4ED8',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lemon Squeezy Overlay Checkout Script -->
+  <script src="https://assets.lemonsqueezy.com/lemon.js" defer></script>
+
+  <style>
+    .cad-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] summary svg { transform: rotate(180deg); }
+  </style>
+</head>
+<body class="bg-cad-bg text-slate-100 font-sans antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="sticky top-0 z-50 border-b border-cad-border/80 bg-cad-bg/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <a href="#" class="flex items-center gap-2.5">
+        <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-cad-accent font-mono text-sm font-bold text-white shadow-lg shadow-blue-600/20">
+          CF
+        </div>
+        <span class="text-base font-bold tracking-tight text-white">CADFlow Suite</span>
+      </a>
+
+      <nav class="hidden items-center gap-7 text-sm font-medium text-slate-300 md:flex">
+        <a href="#demo" class="transition hover:text-white">45s Demo</a>
+        <a href="#features" class="transition hover:text-white">Features</a>
+        <a href="#compare" class="transition hover:text-white">Lite vs. Pro</a>
+        <a href="#pricing" class="transition hover:text-white">Pricing</a>
+        <a href="#faq" class="transition hover:text-white">FAQ</a>
+        <a href="./blog/" class="transition hover:text-white">Tutorials</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="https://yourstore.lemonsqueezy.com/buy/cadflow-lite-uuid?embed=1"
+           class="lemonsqueezy-button hidden rounded-lg border border-cad-border bg-cad-surface px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:bg-cad-card sm:inline-flex">
+          Free Lite ($0)
+        </a>
+        <a href="#pricing"
+           class="rounded-lg bg-cad-accent px-4 py-2 text-xs font-semibold text-white shadow-md shadow-blue-600/20 transition hover:bg-cad-accentHover">
+          Get Pro — $39
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="cad-grid-bg relative overflow-hidden border-b border-cad-border/60 pt-16 pb-20 sm:pt-24 sm:pb-28">
+    <div class="pointer-events-none absolute top-0 left-1/2 -z-10 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-blue-600/15 blur-[120px]"></div>
+
+    <div class="mx-auto max-w-5xl px-4 text-center sm:px-6">
+      <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-3.5 py-1 text-xs font-medium text-blue-300">
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+        Native .NET Plugin • AutoCAD 2021–2026 (Win64)
+      </div>
+
+      <h1 class="mx-auto max-w-4xl text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.12]">
+        Stop Cleaning 40 AutoCAD Drawings
+        <span class="bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">One by One.</span>
+      </h1>
+
+      <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+        Batch purge &amp; audit entire DWG folders in seconds, enforce company layer standards via JSON rules, and keep Excel tables synced two-way—without opening files manually.
+      </p>
+
+      <div class="mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+        <a href="https://yourstore.lemonsqueezy.com/buy/cadflow-pro-uuid?embed=1"
+           class="lemonsqueezy-button inline-flex w-full items-center justify-center gap-2 rounded-xl bg-cad-accent px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition hover:bg-cad-accentHover sm:w-auto">
+          Get CADFlow Pro — $39 Once
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </a>
+
+        <a href="https://yourstore.lemonsqueezy.com/buy/cadflow-lite-uuid?embed=1"
+           class="lemonsqueezy-button inline-flex w-full items-center justify-center gap-2 rounded-xl border border-cad-border bg-cad-surface px-7 py-3.5 text-sm font-semibold text-slate-100 transition hover:border-slate-500 hover:bg-cad-card sm:w-auto">
+          Download Free Lite ($0)
+        </a>
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-400">
+        <span class="flex items-center gap-1.5">
+          <svg class="h-4 w-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          One-time payment (no subscription)
+        </span>
+        <span class="flex items-center gap-1.5">
+          <svg class="h-4 w-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          Works offline on job sites
+        </span>
+        <span class="flex items-center gap-1.5">
+          <svg class="h-4 w-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          14-day money-back guarantee
+        </span>
+      </div>
+
+      <!-- ==================== DEMO VIDEO CONTAINER ==================== -->
+      <div id="demo" class="mx-auto mt-14 max-w-4xl">
+        <div class="overflow-hidden rounded-2xl border border-cad-border bg-cad-surface shadow-2xl shadow-black/60">
+          <div class="flex items-center justify-between border-b border-cad-border bg-cad-card px-4 py-2.5 text-xs text-slate-400">
+            <div class="flex items-center gap-2">
+              <span class="h-2.5 w-2.5 rounded-full bg-rose-500/80"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/80"></span>
+              <span class="ml-2 font-mono text-[11px] text-slate-300">AutoCAD 2026 — Command: CF_BATCHCLEAN</span>
+            </div>
+            <span class="rounded bg-blue-500/15 px-2 py-0.5 font-mono text-[11px] text-blue-300">45s Real-Time Demo</span>
+          </div>
+
+          <!-- TODO BEFORE LAUNCH: Replace YOUR_YOUTUBE_VIDEO_ID with your uploaded 45s demo YouTube ID, or switch to <video> tag -->
+          <div class="relative aspect-video w-full bg-black">
+            <iframe
+              class="h-full w-full"
+              src="https://www.youtube.com/embed/YOUR_YOUTUBE_VIDEO_ID?rel=0&modestbranding=1"
+              title="CADFlow Suite 45-Second AutoCAD Batch Automation Demo"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <div class="grid grid-cols-1 divide-y divide-cad-border border-t border-cad-border bg-cad-surface text-left sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            <div class="px-5 py-4">
+              <div class="text-xs font-medium text-slate-400">40 DWG Files Processed</div>
+              <div class="mt-1 flex items-baseline gap-2">
+                <span class="font-mono text-lg font-bold text-emerald-400">6 seconds</span>
+                <span class="text-xs text-slate-500 line-through">45 min manual</span>
+              </div>
+            </div>
+            <div class="px-5 py-4">
+              <div class="text-xs font-medium text-slate-400">Average File Bloat Cut</div>
+              <div class="mt-1 flex items-baseline gap-2">
+                <span class="font-mono text-lg font-bold text-white">14 MB → 2.8 MB</span>
+                <span class="text-xs text-emerald-400">-80% size</span>
+              </div>
+            </div>
+            <div class="px-5 py-4">
+              <div class="text-xs font-medium text-slate-400">Installation Friction</div>
+              <div class="mt-1 flex items-baseline gap-2">
+                <span class="font-mono text-lg font-bold text-white">Zero APPLOAD</span>
+                <span class="text-xs text-slate-400">Native .bundle</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4 CORE FEATURES ==================== -->
+  <section id="features" class="py-20 sm:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="max-w-2xl">
+        <p class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-400">Built for Production Deadlines</p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">Four Commands That Eliminate Hours of Repetitive CAD Work</h2>
+        <p class="mt-3 text-slate-400">Compiled natively in C# .NET—runs directly on AutoCAD's Side Database with zero UI flicker.</p>
+      </div>
+
+      <div class="mt-12 grid gap-6 sm:grid-cols-2">
+        <div class="rounded-2xl border border-cad-border bg-cad-surface p-6 transition hover:border-slate-500/80">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-blue-500/15 px-2.5 py-1 font-mono text-xs font-semibold text-blue-300">CF_CLEAN / CF_BATCHCLEAN</span>
+            <span class="text-xs text-slate-500">Lite + Pro</span>
+          </div>
+          <h3 class="mt-4 text-lg font-bold text-white">Batch DWG Cleaner &amp; Auditor</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">
+            Point to a project folder and automatically Purge unused blocks/RegApps, Audit errors, and erase zero-length or empty text entities across dozens of DWG files without opening them one by one.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-cad-border bg-cad-surface p-6 transition hover:border-slate-500/80">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-blue-500/15 px-2.5 py-1 font-mono text-xs font-semibold text-blue-300">CF_LAYMAP</span>
+            <span class="text-xs text-slate-500">Lite + Pro</span>
+          </div>
+          <h3 class="mt-4 text-lg font-bold text-white">JSON Layer Standardizer</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">
+            Convert messy subcontractor drawings into your exact company CAD layer standard in one click. Export and share reusable <code class="font-mono text-xs text-slate-300">.json</code> mapping profiles across your team.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-cad-border bg-cad-surface p-6 transition hover:border-slate-500/80">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-blue-500/15 px-2.5 py-1 font-mono text-xs font-semibold text-blue-300">CF_XLSYNC</span>
+            <span class="text-xs text-slate-500">Lite + Pro</span>
+          </div>
+          <h3 class="mt-4 text-lg font-bold text-white">Two-Way Excel ↔ AutoCAD Sync</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">
+            Push BOQs, panel schedules, and quantity takeoffs between Excel (<code class="font-mono text-xs text-slate-300">.xlsx</code>) and AutoCAD tables without broken <code class="font-mono text-xs text-slate-300">DATALINK</code> formatting or lost cell styles during revisions.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-cad-border bg-cad-surface p-6 transition hover:border-slate-500/80">
+          <div class="flex items-center justify-between">
+            <span class="rounded-md bg-blue-500/15 px-2.5 py-1 font-mono text-xs font-semibold text-blue-300">CF_PLOTNUM</span>
+            <span class="text-xs text-slate-500">Lite + Pro</span>
+          </div>
+          <h3 class="mt-4 text-lg font-bold text-white">Title-Block Numbering &amp; Batch PDF</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">
+            Auto-detect title blocks in Model or Layout space, renumber sheet attributes sequentially in left-to-right, top-to-bottom, or tab order, and publish a combined multi-page PDF set immediately.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LITE VS PRO COMPARISON TABLE ==================== -->
+  <section id="compare" class="border-y border-cad-border/70 bg-cad-surface/50 py-20 sm:py-24">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <div class="text-center">
+        <p class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-400">Transparent Feature Split</p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">Lite (Free) vs. Pro Edition</h2>
+        <p class="mx-auto mt-3 max-w-xl text-sm text-slate-400 sm:text-base">
+          Test the core workflow on single drawings for free. Upgrade to Pro when you need full-folder batch processing and custom company rules.
+        </p>
+      </div>
+
+      <div class="mt-10 overflow-x-auto rounded-2xl border border-cad-border bg-cad-surface shadow-xl">
+        <table class="w-full min-w-[600px] border-collapse text-left text-sm">
+          <thead>
+            <tr class="border-b border-cad-border bg-cad-card/80">
+              <th class="px-6 py-4 font-semibold text-slate-200">Capability</th>
+              <th class="w-1/4 px-6 py-4 font-semibold text-slate-300">Lite ($0 Forever)</th>
+              <th class="w-1/3 px-6 py-4 font-semibold text-blue-400">Pro ($39 Once)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-cad-border/70">
+            <tr class="hover:bg-cad-card/30">
+              <td class="px-6 py-4 font-medium text-white">DWG Cleaning &amp; Audit</td>
+              <td class="px-6 py-4 text-slate-400">Active drawing only</td>
+              <td class="px-6 py-4 font-medium text-emerald-400">Unlimited batch folder processing (headless)</td>
+            </tr>
+            <tr class="hover:bg-cad-card/30">
+              <td class="px-6 py-4 font-medium text-white">Layer Standardization</td>
+              <td class="px-6 py-4 text-slate-400">1 built-in preset</td>
+              <td class="px-6 py-4 font-medium text-emerald-400">Custom JSON mapping rules + batch folder</td>
+            </tr>
+            <tr class="hover:bg-cad-card/30">
+              <td class="px-6 py-4 font-medium text-white">Excel ↔ CAD Table Sync</td>
+              <td class="px-6 py-4 text-slate-400">Single table, up to 30 rows</td>
+              <td class="px-6 py-4 font-medium text-emerald-400">Unlimited rows + two-way live updates</td>
+            </tr>
+            <tr class="hover:bg-cad-card/30">
+              <td class="px-6 py-4 font-medium text-white">Title-Block Numbering &amp; PDF</td>
+              <td class="px-6 py-4 text-slate-400">Up to 5 sheets per run</td>
+              <td class="px-6 py-4 font-medium text-emerald-400">Unlimited sheets + single merged PDF</td>
+            </tr>
+            <tr class="hover:bg-cad-card/30">
+              <td class="px-6 py-4 font-medium text-white">AutoCAD Versions</td>
+              <td class="px-6 py-4 text-slate-400">2021 – 2026 (Win64)</td>
+              <td class="px-6 py-4 text-slate-200">2021 – 2026 + 1 year of updates included</td>
+            </tr>
+            <tr class="hover:bg-cad-card/30">
+              <td class="px-6 py-4 font-medium text-white">Offline Activation &amp; Transfer</td>
+              <td class="px-6 py-4 text-slate-400">No key needed</td>
+              <td class="px-6 py-4 text-slate-200">2 PCs (Individual) / 5 PCs (Team), self-deactivate</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PRICING SECTION ==================== -->
+  <section id="pricing" class="py-20 sm:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="text-center">
+        <p class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-400">Simple One-Time Pricing</p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">Pay Once. Own Your Workflow.</h2>
+        <p class="mx-auto mt-3 max-w-xl text-sm text-slate-400 sm:text-base">
+          No recurring SaaS bills. If CADFlow Pro saves you even 1 hour on your next submittal, it has already paid for itself.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-6 lg:grid-cols-3">
+        <!-- Plan 1: Lite -->
+        <div class="flex flex-col justify-between rounded-2xl border border-cad-border bg-cad-surface p-7">
+          <div>
+            <h3 class="text-lg font-bold text-white">Lite Edition</h3>
+            <p class="mt-1 text-xs text-slate-400">Best for testing on individual drawings</p>
+            <div class="mt-6 flex items-baseline gap-1">
+              <span class="text-4xl font-extrabold text-white">$0</span>
+              <span class="text-xs text-slate-400">/ forever</span>
+            </div>
+            <ul class="mt-6 space-y-3 text-sm text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 text-emerald-400">✓</span> Single-drawing <code class="font-mono text-xs text-slate-200">CF_CLEAN</code>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 text-emerald-400">✓</span> Built-in default layer preset
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 text-emerald-400">✓</span> Excel sync (up to 30 rows)
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 text-emerald-400">✓</span> Title-block numbering (up to 5 sheets)
+              </li>
+              <li class="flex items-start gap-2.5 text-slate-500">
+                <span class="mt-0.5">✕</span> Batch folder engine
+              </li>
+            </ul>
+          </div>
+
+          <a href="https://yourstore.lemonsqueezy.com/buy/cadflow-lite-uuid?embed=1"
+             class="lemonsqueezy-button mt-8 inline-flex w-full items-center justify-center rounded-xl border border-cad-border bg-cad-card px-5 py-3 text-sm font-semibold text-white transition hover:border-slate-500 hover:bg-slate-700/60">
+            Download Lite Free
+          </a>
+        </div>
+
+        <!-- Plan 2: Pro Individual -->
+        <div class="relative flex flex-col justify-between rounded-2xl border-2 border-blue-500 bg-cad-surface p-7 shadow-2xl shadow-blue-600/15">
+          <div class="absolute -top-3.5 right-6 rounded-full bg-blue-600 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white">
+            Most Popular
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-white">Pro Individual</h3>
+            <p class="mt-1 text-xs text-slate-400">For solo engineers &amp; CAD drafters</p>
+            <div class="mt-6 flex items-baseline gap-1.5">
+              <span class="text-4xl font-extrabold text-white">$39</span>
+              <span class="text-xs text-slate-400">USD one-time</span>
+            </div>
+            <ul class="mt-6 space-y-3 text-sm text-slate-200">
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 text-emerald-400">✓</span> <strong>All batch automation commands unlocked</strong>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 text-emerald-400">✓</span> Custom JSON layer mapping profiles
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 text-emerald-400">✓</span> Unlimited two-way Excel ↔ CAD sync
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 text-emerald-400">✓</span> <strong>2 PC activations</strong> (office desktop + laptop)
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 text-emerald-400">✓</span> Offline activation + 1 year of updates
+              </li>
+            </ul>
+          </div>
+
+          <a href="https://yourstore.lemonsqueezy.com/buy/cadflow-pro-uuid?embed=1"
+             class="lemonsqueezy-button mt-8 inline-flex w-full items-center justify-center rounded-xl bg-cad-accent px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition hover:bg-cad-accentHover">
+            Buy Pro License — $39
+          </a>
+        </div>
+
+        <!-- Plan 3: Pro Team -->
+        <div class="flex flex-col justify-between rounded-2xl border border-cad-border bg-cad-surface p-7">
+          <div>
+            <h3 class="text-lg font-bold text-white">Pro Team (5 Seats)</h3>
+            <p class="mt-1 text-xs text-slate-400">For MEP, civil &amp; architectural studios</p>
+            <div class="mt-6 flex items-baseline gap-1.5">
+              <span class="text-4xl font-extrabold text-white">$129</span>
+              <span class="text-xs text-slate-400">USD one-time ($25.80/seat)</span>
+            </div>
+            <ul class="mt-6 space-y-3 text-sm text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 text-emerald-400">✓</span> Everything in Pro Individual
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 text-emerald-400">✓</span> <strong>5 PC activations</strong> under 1 license key
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 text-emerald-400">✓</span> Shareable company JSON layer standards
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 text-emerald-400">✓</span> Instant VAT/tax invoice for accounting
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 text-emerald-400">✓</span> Priority email support
+              </li>
+            </ul>
+          </div>
+
+          <a href="https://yourstore.lemonsqueezy.com/buy/cadflow-team-uuid?embed=1"
+             class="lemonsqueezy-button mt-8 inline-flex w-full items-center justify-center rounded-xl border border-cad-border bg-cad-card px-5 py-3 text-sm font-semibold text-white transition hover:border-slate-500 hover:bg-slate-700/60">
+            Buy Team License — $129
+          </a>
+        </div>
+      </div>
+
+      <p class="mt-8 text-center text-xs text-slate-400">
+        Secure checkout powered by Lemon Squeezy (Card, PayPal, Apple Pay). Instant license key delivery via email.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== FAQ SECTION ==================== -->
+  <section id="faq" class="border-t border-cad-border/70 bg-cad-surface/40 py-20 sm:py-24">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <div class="text-center">
+        <p class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-400">Questions &amp; Answers</p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-white">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="mt-10 space-y-3.5">
+        <details class="group rounded-xl border border-cad-border bg-cad-surface p-5" open>
+          <summary class="flex cursor-pointer items-center justify-between gap-4 font-semibold text-white">
+            Which AutoCAD versions are supported?
+            <svg class="h-5 w-5 shrink-0 text-slate-400 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <p class="mt-3 text-sm leading-relaxed text-slate-400">
+            CADFlow Suite supports full <strong>AutoCAD 2021, 2022, 2023, 2024</strong> (.NET Framework 4.8) and <strong>AutoCAD 2025–2026</strong> (.NET 8.0) on Windows 64-bit, including Civil 3D and AutoCAD Electrical/MEP. AutoCAD LT is not supported because Autodesk restricts .NET plugin loading in LT.
+          </p>
+        </details>
+
+        <details class="group rounded-xl border border-cad-border bg-cad-surface p-5">
+          <summary class="flex cursor-pointer items-center justify-between gap-4 font-semibold text-white">
+            Does CADFlow Pro work offline on construction sites?
+            <svg class="h-5 w-5 shrink-0 text-slate-400 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <p class="mt-3 text-sm leading-relaxed text-slate-400">
+            Yes. You only need an Internet connection once to activate your key via <code class="font-mono text-xs text-slate-200">CF_ACTIVATE</code>. Your encrypted license is stored locally on Windows and runs with zero delay offline (with automatic background checks every 7 days and a 14-day offline grace window).
+          </p>
+        </details>
+
+        <details class="group rounded-xl border border-cad-border bg-cad-surface p-5">
+          <summary class="flex cursor-pointer items-center justify-between gap-4 font-semibold text-white">
+            Do I have to run APPLOAD or NETLOAD every time I open AutoCAD?
+            <svg class="h-5 w-5 shrink-0 text-slate-400 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <p class="mt-3 text-sm leading-relaxed text-slate-400">
+            No. The installer deploys an official Autodesk <code class="font-mono text-xs text-slate-200">.bundle</code> package to <code class="font-mono text-xs text-slate-200">ProgramData\Autodesk\ApplicationPlugins</code>. AutoCAD automatically loads the right .NET build every time you start it.
+          </p>
+        </details>
+
+        <details class="group rounded-xl border border-cad-border bg-cad-surface p-5">
+          <summary class="flex cursor-pointer items-center justify-between gap-4 font-semibold text-white">
+            What happens if I upgrade or replace my laptop?
+            <svg class="h-5 w-5 shrink-0 text-slate-400 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <p class="mt-3 text-sm leading-relaxed text-slate-400">
+            Run <code class="font-mono text-xs text-slate-200">CF_ACTIVATE</code> on your old PC and click <strong>Deactivate This PC</strong>. That instantly frees up your activation slot so you can activate on your new machine without waiting for support.
+          </p>
+        </details>
+
+        <details class="group rounded-xl border border-cad-border bg-cad-surface p-5">
+          <summary class="flex cursor-pointer items-center justify-between gap-4 font-semibold text-white">
+            What is your refund policy?
+            <svg class="h-5 w-5 shrink-0 text-slate-400 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <p class="mt-3 text-sm leading-relaxed text-slate-400">
+            If CADFlow Pro does not fit your drawing workflow or fails to save you hours, reply to your purchase receipt email within <strong>14 days</strong> for a full refund—no hoops to jump through.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FINAL CTA BANNER ==================== -->
+  <section class="py-16 sm:py-20">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6">
+      <div class="rounded-2xl border border-blue-500/30 bg-gradient-to-br from-blue-600/20 via-cad-surface to-cad-surface p-8 text-center sm:p-12">
+        <h2 class="text-2xl font-bold text-white sm:text-3xl">Ready to Finish Your Next CAD Submittal in Minutes?</h2>
+        <p class="mx-auto mt-3 max-w-xl text-sm text-slate-300">
+          Start with CADFlow Lite for free or unlock the full batch automation suite with a one-time Pro license.
+        </p>
+        <div class="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <a href="https://yourstore.lemonsqueezy.com/buy/cadflow-pro-uuid?embed=1"
+             class="lemonsqueezy-button inline-flex w-full items-center justify-center rounded-xl bg-cad-accent px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition hover:bg-cad-accentHover sm:w-auto">
+            Get CADFlow Pro — $39
+          </a>
+          <a href="https://yourstore.lemonsqueezy.com/buy/cadflow-lite-uuid?embed=1"
+             class="lemonsqueezy-button inline-flex w-full items-center justify-center rounded-xl border border-cad-border bg-cad-surface px-6 py-3 text-sm font-semibold text-slate-100 transition hover:bg-cad-card sm:w-auto">
+            Download Lite ($0)
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-cad-border/70 py-10 text-xs text-slate-500">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
+      <div>
+        &copy; <span id="year">2026</span> CADFlow Suite by Mai Xuân Thuần. Independent AutoCAD plugin — not affiliated with Autodesk, Inc.
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="./blog/" class="transition hover:text-slate-300">Tutorials &amp; Blog</a>
+        <a href="mailto:anhthuanvip805@gmail.com" class="transition hover:text-slate-300">anhthuanvip805@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
