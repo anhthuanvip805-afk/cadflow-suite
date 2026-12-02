@@ -12,7 +12,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SITE_ROOT = path.resolve(__dirname, '..');
 const POSTS_DIR = path.join(SITE_ROOT, 'content', 'posts');
 const BLOG_DIR = path.join(SITE_ROOT, 'blog');
-const BASE_URL = (process.env.CADFLOW_SITE_URL || 'https://yourdomain.com').replace(/\/$/, '');
+const BASE_URL = (process.env.CADFLOW_SITE_URL || 'https://anhthuanvip805-afk.github.io/cadflow-suite').replace(/\/$/, '');
 
 function escapeHtml(str) {
   return String(str)
