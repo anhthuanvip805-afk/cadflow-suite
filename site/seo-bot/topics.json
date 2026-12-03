@@ -29,7 +29,9 @@
     "keyword": "how to automatically renumber title blocks in autocad layouts",
     "pain_point": "Inserting one new sheet forces engineers to manually edit 30+ sheet number attributes across layouts.",
     "cadflow_feature": "CF_PLOTNUM (Title-Block Numbering & Batch PDF)",
-    "status": "pending"
+    "status": "drafted",
+    "drafted_date": "2026-12-03",
+    "model_used": "gemini-3.5-flash-lite"
   },
   {
     "slug": "fix-bloated-autocad-dwg-file-size-regapps",
