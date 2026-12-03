@@ -27,6 +27,8 @@ While `LAYTRANS` works for one-off files, it relies on exact layer names instead
 - **Lite Edition ($0 Free):** Run `CF_LAYMAP` in `Preset` mode to remap common messy layers (`*WALL*`, `*DOOR*`, `*DIM*`, `*TEXT*`, `*ELEC*`, `*HVAC*`, `*PIPE*`) to a clean built-in AIA/ISO layer standard and purge emptied source layers automatically. You can also run `CF_LAYMAP_EXPORT` to export your company drawing's layers into a starter `.json` template.
 - **Pro Edition ($39 One-Time):** Load your custom company `.json` mapping file on the active drawing (`CustomJson` mode) or standardize an entire folder of subcontractor DWGs headlessly (`BatchFolder` mode) with automatic `.bak` backups and original DWG version preservation.
 
+![Live AutoCAD 2026 capture: CF_LAYMAP mapping messy subcontractor layers into clean AIA/ISO layers and auto-purging old layers](../../assets/cadflow-laymap-6s.gif)
+
 ## Common Pitfalls to Avoid
 
 - **Do not touch Xref-dependent layers:** Layers containing a pipe (`|`) belong to attached Xrefs; clean and standardize the source Xref files first instead of trying to rename dependent layers inside the host drawing.

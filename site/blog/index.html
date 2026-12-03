@@ -20,6 +20,7 @@
       }
     };
   </script>
+  <script defer data-auto-init src="https://cdn.jsdelivr.net/npm/@polar-sh/checkout@latest/dist/embed.global.js"></script>
 </head>
 <body class="bg-cad-bg text-slate-100 font-sans antialiased">
   <header class="sticky top-0 z-50 border-b border-cad-border/80 bg-cad-bg/90 backdrop-blur-md">
@@ -28,9 +29,10 @@
         <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-cad-accent font-mono text-sm font-bold text-white">CF</div>
         <span class="text-base font-bold text-white">CADFlow Suite</span>
       </a>
-      <div class="flex items-center gap-4 text-sm">
+      <div class="flex items-center gap-3 text-sm">
         <a href="./" class="text-slate-300 transition hover:text-white">All Tutorials</a>
-        <a href="../index.html#pricing" class="rounded-lg bg-cad-accent px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-cad-accentHover">Get Pro — $39</a>
+        <a href="https://buy.polar.sh/polar_cl_ZmYEsLtUdXD0iG3YfTDSZEliBLfMzi7gvAoh91e3Gvt" data-polar-checkout data-polar-checkout-theme="dark" class="hidden rounded-lg border border-cad-border bg-cad-surface px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:bg-cad-card sm:inline-flex">Free Lite ($0)</a>
+        <a href="https://buy.polar.sh/polar_cl_ZrtT6HfT7lacoJzq0ZcwlAwER8efMrDjo4kCJ3gnXCZ" data-polar-checkout data-polar-checkout-theme="dark" class="rounded-lg bg-cad-accent px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-cad-accentHover">Get Pro — $39</a>
       </div>
     </div>
   </header>
@@ -65,6 +67,18 @@
   <footer class="border-t border-cad-border/70 py-8 text-center text-xs text-slate-500">
     &copy; 2026 CADFlow Suite • <a href="../index.html" class="hover:text-slate-300">Home</a> • <a href="./" class="hover:text-slate-300">AutoCAD Tutorials</a>
   </footer>
+  <script>
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest('a[data-polar-checkout]');
+      if (!link || !window.goatcounter || !window.goatcounter.count) return;
+      var href = link.getAttribute('href') || '';
+      var ev = 'click-checkout';
+      if (href.indexOf('ZmYEsLtUdXD0iG3YfTDSZEliBLfMzi7gvAoh91e3Gvt') !== -1) ev = 'click-lite-0';
+      else if (href.indexOf('ZrtT6HfT7lacoJzq0ZcwlAwER8efMrDjo4kCJ3gnXCZ') !== -1) ev = 'click-pro-39';
+      else if (href.indexOf('JQWLoF5D9Bk1NJIxOUCNAeVLumMOkR6aWLra60vBNGG') !== -1) ev = 'click-team-129';
+      window.goatcounter.count({ path: ev, title: 'Blog Checkout Click: ' + ev, event: true });
+    });
+  </script>
   <script data-goatcounter="https://cadflow-suite.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

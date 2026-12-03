@@ -49,9 +49,15 @@ function parseFrontmatter(raw) {
 
 function renderInline(text) {
   let out = escapeHtml(text);
-  // Links [text](url)
-  out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[^\s)]+)\)/g,
-    '<a href="$2" class="text-blue-400 underline decoration-blue-500/50 underline-offset-2 hover:text-blue-300">$1</a>');
+  // Images ![alt](url)
+  out = out.replace(/!\[([^\]]*)\]\((https?:\/\/[^\s)]+|\.?\.?\/[^\s)]+)\)/g,
+    '<figure class="my-6 overflow-hidden rounded-2xl border border-cad-border bg-cad-surface shadow-xl shadow-black/40"><img src="$2" alt="$1" loading="lazy" class="w-full h-auto block" /><figcaption class="border-t border-cad-border bg-cad-card/70 px-4 py-2.5 text-xs text-slate-400">$1</figcaption></figure>');
+  // Links [text](url) — auto-attach Polar embedded checkout for buy.polar.sh links
+  out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|\.?\.?\/[^\s)]+)\)/g, (_, label, url) => {
+    const isPolar = url.includes('buy.polar.sh/');
+    const attrs = isPolar ? ' data-polar-checkout data-polar-checkout-theme="dark"' : '';
+    return `<a href="${url}"${attrs} class="text-blue-400 underline decoration-blue-500/50 underline-offset-2 hover:text-blue-300">${label}</a>`;
+  });
   // Inline code
   out = out.replace(/`([^`]+)`/g,
     '<code class="rounded bg-cad-card px-1.5 py-0.5 font-mono text-xs text-blue-300 border border-cad-border">$1</code>');
@@ -147,6 +153,13 @@ function markdownToHtml(md) {
       continue;
     }
 
+    const standaloneImg = trimmed.match(/^!\[([^\]]*)\]\((https?:\/\/[^\s)]+|\.?\.?\/[^\s)]+)\)$/);
+    if (standaloneImg) {
+      closeList();
+      html.push(`<figure class="my-6 overflow-hidden rounded-2xl border border-cad-border bg-cad-surface shadow-xl shadow-black/40"><img src="${escapeHtml(standaloneImg[2])}" alt="${escapeHtml(standaloneImg[1])}" loading="lazy" class="w-full h-auto block" /><figcaption class="border-t border-cad-border bg-cad-card/70 px-4 py-2.5 text-xs text-slate-400">${escapeHtml(standaloneImg[1])}</figcaption></figure>`);
+      continue;
+    }
+
     closeList();
     html.push(`<p class="my-4 leading-7 text-slate-300">${renderInline(trimmed)}</p>`);
   }
@@ -178,6 +191,7 @@ function pageShell({ title, description, canonicalPath, homeHref, blogHref, cont
       }
     };
   </script>
+  <script defer data-auto-init src="https://cdn.jsdelivr.net/npm/@polar-sh/checkout@latest/dist/embed.global.js"></script>
 </head>
 <body class="bg-cad-bg text-slate-100 font-sans antialiased">
   <header class="sticky top-0 z-50 border-b border-cad-border/80 bg-cad-bg/90 backdrop-blur-md">
@@ -186,9 +200,10 @@ function pageShell({ title, description, canonicalPath, homeHref, blogHref, cont
         <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-cad-accent font-mono text-sm font-bold text-white">CF</div>
         <span class="text-base font-bold text-white">CADFlow Suite</span>
       </a>
-      <div class="flex items-center gap-4 text-sm">
+      <div class="flex items-center gap-3 text-sm">
         <a href="${blogHref}" class="text-slate-300 transition hover:text-white">All Tutorials</a>
-        <a href="${homeHref}#pricing" class="rounded-lg bg-cad-accent px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-cad-accentHover">Get Pro — $39</a>
+        <a href="https://buy.polar.sh/polar_cl_ZmYEsLtUdXD0iG3YfTDSZEliBLfMzi7gvAoh91e3Gvt" data-polar-checkout data-polar-checkout-theme="dark" class="hidden rounded-lg border border-cad-border bg-cad-surface px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:bg-cad-card sm:inline-flex">Free Lite ($0)</a>
+        <a href="https://buy.polar.sh/polar_cl_ZrtT6HfT7lacoJzq0ZcwlAwER8efMrDjo4kCJ3gnXCZ" data-polar-checkout data-polar-checkout-theme="dark" class="rounded-lg bg-cad-accent px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-cad-accentHover">Get Pro — $39</a>
       </div>
     </div>
   </header>
@@ -198,6 +213,18 @@ function pageShell({ title, description, canonicalPath, homeHref, blogHref, cont
   <footer class="border-t border-cad-border/70 py-8 text-center text-xs text-slate-500">
     &copy; ${new Date().getFullYear()} CADFlow Suite • <a href="${homeHref}" class="hover:text-slate-300">Home</a> • <a href="${blogHref}" class="hover:text-slate-300">AutoCAD Tutorials</a>
   </footer>
+  <script>
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest('a[data-polar-checkout]');
+      if (!link || !window.goatcounter || !window.goatcounter.count) return;
+      var href = link.getAttribute('href') || '';
+      var ev = 'click-checkout';
+      if (href.indexOf('ZmYEsLtUdXD0iG3YfTDSZEliBLfMzi7gvAoh91e3Gvt') !== -1) ev = 'click-lite-0';
+      else if (href.indexOf('ZrtT6HfT7lacoJzq0ZcwlAwER8efMrDjo4kCJ3gnXCZ') !== -1) ev = 'click-pro-39';
+      else if (href.indexOf('JQWLoF5D9Bk1NJIxOUCNAeVLumMOkR6aWLra60vBNGG') !== -1) ev = 'click-team-129';
+      window.goatcounter.count({ path: ev, title: 'Blog Checkout Click: ' + ev, event: true });
+    });
+  </script>
   <script data-goatcounter="https://cadflow-suite.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
@@ -251,6 +278,26 @@ function build() {
       <article class="mt-6">
         ${post.bodyHtml}
       </article>
+      <section class="mt-12 rounded-2xl border border-blue-500/35 bg-gradient-to-br from-blue-600/20 via-cad-surface to-cad-surface p-6 sm:p-8">
+        <div class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-300">AutoCAD 2021–2026 Native .NET Plugin</div>
+        <h2 class="mt-2 text-2xl font-bold text-white">Stop Doing This Manually Before Every Submittal</h2>
+        <p class="mt-2 text-sm leading-relaxed text-slate-300">
+          Install CADFlow Suite once via Autodesk's native <code class="rounded bg-cad-card px-1.5 py-0.5 font-mono text-xs text-blue-300">.bundle</code> installer (zero APPLOAD/NETLOAD). Start with the forever-free Lite Edition ($0) or unlock full batch folder automation with a one-time Pro license.
+        </p>
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+          <a href="https://buy.polar.sh/polar_cl_ZmYEsLtUdXD0iG3YfTDSZEliBLfMzi7gvAoh91e3Gvt" data-polar-checkout data-polar-checkout-theme="dark" class="inline-flex items-center justify-center rounded-xl border border-cad-border bg-cad-card px-5 py-3 text-sm font-semibold text-white transition hover:border-slate-500 hover:bg-slate-700/60">
+            Download Lite Free ($0)
+          </a>
+          <a href="https://buy.polar.sh/polar_cl_ZrtT6HfT7lacoJzq0ZcwlAwER8efMrDjo4kCJ3gnXCZ" data-polar-checkout data-polar-checkout-theme="dark" class="inline-flex items-center justify-center rounded-xl bg-cad-accent px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition hover:bg-cad-accentHover">
+            Unlock Batch Pro — $39 Once
+          </a>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-xs text-slate-400">
+          <span>✓ One-time payment (2 PCs)</span>
+          <span>✓ Works 100% offline</span>
+          <span>✓ 14-day full refund</span>
+        </div>
+      </section>
     `;
 
     const html = pageShell({

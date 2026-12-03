@@ -146,28 +146,44 @@
         </span>
       </div>
 
-      <!-- ==================== DEMO VIDEO CONTAINER ==================== -->
+      <!-- ==================== DEMO VIDEO CONTAINER (3-COMMAND SWITCHER) ==================== -->
       <div id="demo" class="mx-auto mt-14 max-w-4xl">
+        <div class="mb-3 flex flex-wrap items-center justify-center gap-2" role="tablist" aria-label="CADFlow Demo Switcher">
+          <button type="button" data-demo-tab="batchclean"
+                  class="demo-tab rounded-lg border border-blue-500 bg-blue-600/20 px-3.5 py-2 font-mono text-xs font-semibold text-white transition">
+            1. CF_BATCHCLEAN (45s Live)
+          </button>
+          <button type="button" data-demo-tab="laymap"
+                  class="demo-tab rounded-lg border border-cad-border bg-cad-surface px-3.5 py-2 font-mono text-xs font-semibold text-slate-300 transition hover:border-slate-500 hover:text-white">
+            2. CF_LAYMAP (16s Live)
+          </button>
+          <button type="button" data-demo-tab="xlsync"
+                  class="demo-tab rounded-lg border border-cad-border bg-cad-surface px-3.5 py-2 font-mono text-xs font-semibold text-slate-300 transition hover:border-slate-500 hover:text-white">
+            3. CF_XLSYNC (21s Workflow)
+          </button>
+        </div>
+
         <div class="overflow-hidden rounded-2xl border border-cad-border bg-cad-surface shadow-2xl shadow-black/60">
           <div class="flex items-center justify-between border-b border-cad-border bg-cad-card px-4 py-2.5 text-xs text-slate-400">
             <div class="flex items-center gap-2">
               <span class="h-2.5 w-2.5 rounded-full bg-rose-500/80"></span>
               <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>
               <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/80"></span>
-              <span class="ml-2 font-mono text-[11px] text-slate-300">AutoCAD 2026 — Command: CF_BATCHCLEAN</span>
+              <span id="demo-cmd-label" class="ml-2 font-mono text-[11px] text-slate-300">AutoCAD 2026 — Command: CF_BATCHCLEAN</span>
             </div>
-            <span class="rounded bg-blue-500/15 px-2 py-0.5 font-mono text-[11px] text-blue-300">45s Real-Time Demo</span>
+            <span id="demo-badge-label" class="rounded bg-blue-500/15 px-2 py-0.5 font-mono text-[11px] text-blue-300">45s Real-Time Demo</span>
           </div>
 
           <div class="relative aspect-video w-full bg-black">
             <video
+              id="demo-player"
               class="h-full w-full object-cover"
               controls
               playsinline
               preload="metadata"
               poster="./assets/demo-poster.jpg">
-              <source src="./assets/cadflow-demo-45s.mp4" type="video/mp4" />
-              Your browser does not support HTML5 video. <a href="./assets/cadflow-demo-45s.mp4" class="text-blue-400 underline">Download the 45-second AutoCAD 2026 demo video (MP4)</a>.
+              <source id="demo-source" src="./assets/cadflow-demo-45s.mp4" type="video/mp4" />
+              Your browser does not support HTML5 video. <a href="./assets/cadflow-demo-45s.mp4" class="text-blue-400 underline">Download the AutoCAD 2026 demo video (MP4)</a>.
             </video>
           </div>
 
@@ -564,13 +580,67 @@
       window.goatcounter.count({ path: ev, title: 'Checkout Click: ' + ev, event: true });
     });
 
-    var demoVideo = document.querySelector('#demo video');
+    var demoConfig = {
+      batchclean: {
+        src: './assets/cadflow-demo-45s.mp4',
+        poster: './assets/demo-poster.jpg',
+        cmd: 'AutoCAD 2026 — Command: CF_BATCHCLEAN',
+        badge: '45s Real-Time Demo',
+        ev: 'play-demo-45s',
+        title: 'Played 45s AutoCAD Demo'
+      },
+      laymap: {
+        src: './assets/cadflow-laymap-demo-1080p.mp4',
+        poster: './assets/thumb-laymap-1280x720.png',
+        cmd: 'AutoCAD 2026 — Command: CF_LAYMAP',
+        badge: '16s Live Layer Standardizer',
+        ev: 'play-demo-laymap',
+        title: 'Played CF_LAYMAP Demo'
+      },
+      xlsync: {
+        src: './assets/cadflow-xlsync-demo-1080p.mp4',
+        poster: './assets/thumb-xlsync-1280x720.png',
+        cmd: 'AutoCAD 2026 — Command: CF_XLSYNC',
+        badge: '21s Zero-COM Excel Sync',
+        ev: 'play-demo-xlsync',
+        title: 'Played CF_XLSYNC Demo'
+      }
+    };
+
+    var activeDemoKey = 'batchclean';
+    var trackedDemos = {};
+    var demoVideo = document.getElementById('demo-player');
+    var demoSource = document.getElementById('demo-source');
+    var demoCmdLabel = document.getElementById('demo-cmd-label');
+    var demoBadgeLabel = document.getElementById('demo-badge-label');
+
+    document.querySelectorAll('.demo-tab').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-demo-tab');
+        var cfg = demoConfig[key];
+        if (!cfg || !demoVideo || !demoSource) return;
+        activeDemoKey = key;
+        document.querySelectorAll('.demo-tab').forEach(function (b) {
+          var isOn = b.getAttribute('data-demo-tab') === key;
+          b.className = isOn
+            ? 'demo-tab rounded-lg border border-blue-500 bg-blue-600/20 px-3.5 py-2 font-mono text-xs font-semibold text-white transition'
+            : 'demo-tab rounded-lg border border-cad-border bg-cad-surface px-3.5 py-2 font-mono text-xs font-semibold text-slate-300 transition hover:border-slate-500 hover:text-white';
+        });
+        demoVideo.pause();
+        demoVideo.setAttribute('poster', cfg.poster);
+        demoSource.setAttribute('src', cfg.src);
+        if (demoCmdLabel) demoCmdLabel.textContent = cfg.cmd;
+        if (demoBadgeLabel) demoBadgeLabel.textContent = cfg.badge;
+        demoVideo.load();
+      });
+    });
+
     if (demoVideo) {
-      var playTracked = false;
       demoVideo.addEventListener('play', function () {
-        if (playTracked || !window.goatcounter || !window.goatcounter.count) return;
-        playTracked = true;
-        window.goatcounter.count({ path: 'play-demo-45s', title: 'Played 45s AutoCAD Demo', event: true });
+        var cfg = demoConfig[activeDemoKey] || demoConfig.batchclean;
+        if (trackedDemos[cfg.ev] || !window.goatcounter || !window.goatcounter.count) return;
+        trackedDemos[cfg.ev] = true;
+        window.goatcounter.count({ path: cfg.ev, title: cfg.title, event: true });
       });
     }
   </script>

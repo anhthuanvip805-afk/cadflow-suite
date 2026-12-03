@@ -24,7 +24,9 @@ While this approach works for isolated details, scaling this to a multi-discipli
 
 To eliminate broken paths and lost formatting permanently, modern workflows utilize the `CF_XLSYNC (Two-Way Excel-CAD Table Sync)` command built into CADFlow Suite for AutoCAD 2021-2026. This tool bypasses the native Data Link registry bottlenecks by reading the spreadsheet buffer directly and mapping updates straight into existing CAD table primitives. 
 
-The free CADFlow Lite Edition allows individual users to manually sync single drawings with one click while strictly honoring source cell padding, background fills, and text formatting. For enterprise environments, CADFlow Pro automates this process entirely in batch across hundreds of drawings in the background. It monitors source spreadsheets for revision changes and pushes updates across entire sheet sets without requiring users to open individual DWG files.
+The free CADFlow Lite Edition allows individual users to manually sync single drawings (up to 30 rows) with one click while strictly honoring source cell padding, background fills, and text formatting. For production teams, CADFlow Pro removes the row cap and unlocks 1-click `UpdateLinked` two-way synchronization across schedules using a zero-COM OpenXML `.xlsx` engine.
+
+![Workflow preview: CF_XLSYNC syncing Rev 1.0 -> Rev 2.0 MEP BOQ quantities from Excel (.xlsx) into an AutoCAD table without breaking formatting or DATALINK paths](../../assets/cadflow-xlsync-6s.gif)
 
 ## Common Pitfalls to Avoid
 
