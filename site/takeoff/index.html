@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CADTakeoff Pro — AutoCAD to Excel BOQ Quantity Takeoff with Live FORMULATEXT Audit</title>
+  <meta name="description" content="Extract cables, pipes, walls, areas, and dynamic blocks from AutoCAD 2021–2026 directly into styled Excel BOQs with live formulas, FORMULATEXT audit trail, and cable riser allowances." />
+  <meta property="og:title" content="CADTakeoff Pro — Turn AutoCAD DWGs Into Formula-Audited Excel BOQs in Seconds" />
+  <meta property="og:description" content="Zero-COM Excel BOQ takeoff with dynamic formulas, FORMULATEXT audit trail, riser drops, waste factors, and headless multi-DWG consolidation for AutoCAD 2021–2026." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            cad: {
+              bg: '#141518',
+              surface: '#1E1F22',
+              card: '#26282D',
+              border: '#34373F',
+              accent: '#2563EB',
+              accentHover: '#1D4ED8',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <script defer data-auto-init src="https://cdn.jsdelivr.net/npm/@polar-sh/checkout@latest/dist/embed.global.js"></script>
+  <style>
+    .cad-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+  </style>
+</head>
+<body class="bg-cad-bg text-slate-100 font-sans antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-50 border-b border-cad-border/80 bg-cad-bg/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <a href="#" class="flex items-center gap-2.5">
+        <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600 font-mono text-sm font-bold text-white shadow-lg shadow-emerald-600/20">CT</div>
+        <span class="text-base font-bold tracking-tight text-white">CADTakeoff Pro</span>
+      </a>
+      <nav class="hidden items-center gap-6 text-sm font-medium text-slate-300 md:flex">
+        <a href="#preview" class="transition hover:text-white">Excel BOQ Audit</a>
+        <a href="#commands" class="transition hover:text-white">Commands</a>
+        <a href="#pricing" class="transition hover:text-white">Pricing</a>
+        <a href="../" class="text-blue-400 transition hover:text-blue-300">CADFlow Suite ↗</a>
+      </nav>
+      <div class="flex items-center gap-2.5">
+        <a href="https://buy.polar.sh/polar_cl_BAkMiutlQmoxnOVJB2jfnhdaxfG94HLpCyX0211v87W"
+           data-polar-checkout data-polar-checkout-theme="dark"
+           class="hidden rounded-lg border border-cad-border bg-cad-surface px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:bg-cad-card sm:inline-flex">Free Lite ($0)</a>
+        <a href="https://buy.polar.sh/polar_cl_cVM9U8pAgGulQUqkmiGbWw8N3CRtN7tZPTCn13MPn1u"
+           data-polar-checkout data-polar-checkout-theme="dark"
+           class="rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-emerald-600/20 transition hover:bg-emerald-500">Get Pro — $79</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="cad-grid-bg relative overflow-hidden border-b border-cad-border/60 pt-16 pb-20 sm:pt-24 sm:pb-28">
+    <div class="pointer-events-none absolute top-0 left-1/2 -z-10 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-emerald-500/15 blur-[120px]"></div>
+    <div class="mx-auto max-w-5xl px-4 text-center sm:px-6">
+      <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-medium text-emerald-300">
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+        Native .NET Plugin • Zero Excel COM • AutoCAD 2021–2026 (Win64)
+      </div>
+
+      <h1 class="mx-auto max-w-4xl text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.12]">
+        Turn AutoCAD Drawings Into
+        <span class="bg-gradient-to-r from-emerald-400 to-cyan-300 bg-clip-text text-transparent">Formula-Audited Excel BOQs</span>
+        in Seconds.
+      </h1>
+
+      <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+        Measure cables, pipes, ducts, wall lengths, floor areas, and dynamic blocks across single or multi-DWG project folders—with automatic riser drops, waste factors, CAD entity handles, and live <code class="rounded bg-cad-card px-1.5 py-0.5 font-mono text-sm text-emerald-300">FORMULATEXT()</code> audit columns.
+      </p>
+
+      <div class="mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+        <a href="https://buy.polar.sh/polar_cl_cVM9U8pAgGulQUqkmiGbWw8N3CRtN7tZPTCn13MPn1u"
+           data-polar-checkout data-polar-checkout-theme="dark"
+           class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-emerald-600/25 transition hover:bg-emerald-500 sm:w-auto">
+          Get CADTakeoff Pro — $79 Once →
+        </a>
+        <a href="https://buy.polar.sh/polar_cl_BAkMiutlQmoxnOVJB2jfnhdaxfG94HLpCyX0211v87W"
+           data-polar-checkout data-polar-checkout-theme="dark"
+           class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-cad-border bg-cad-surface px-7 py-3.5 text-sm font-semibold text-slate-100 transition hover:bg-cad-card sm:w-auto">
+          Download Free Lite ($0)
+        </a>
+      </div>
+
+      <!-- INTERACTIVE EXCEL BOQ PREVIEW -->
+      <div id="preview" class="mx-auto mt-14 max-w-5xl text-left">
+        <div class="overflow-hidden rounded-2xl border border-cad-border bg-cad-surface shadow-2xl shadow-black/60">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cad-border bg-cad-card px-4 py-2.5 text-xs">
+            <div class="flex items-center gap-2">
+              <span class="h-2.5 w-2.5 rounded-full bg-rose-500/80"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/80"></span>
+              <span class="ml-2 font-mono text-slate-200">EV_Station_Consolidated_BOQ.xlsx — Sheet 2: Takeoff_Breakdown</span>
+            </div>
+            <span class="rounded bg-emerald-500/15 px-2 py-0.5 font-mono text-[11px] text-emerald-300">4 Sheets • Live Excel Formulas</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[760px] border-collapse font-mono text-xs">
+              <thead>
+                <tr class="bg-blue-600 text-white">
+                  <th class="border border-blue-500/50 px-3 py-2.5 text-left">Code</th>
+                  <th class="border border-blue-500/50 px-3 py-2.5 text-left">Work Item / Measurement Sub-Row</th>
+                  <th class="border border-blue-500/50 px-3 py-2.5 text-center">Unit</th>
+                  <th class="border border-blue-500/50 px-3 py-2.5 text-right">Quantity (G)</th>
+                  <th class="border border-blue-500/50 px-3 py-2.5 text-left">Formula Audit Trail =FORMULATEXT(G)</th>
+                  <th class="border border-blue-500/50 px-3 py-2.5 text-left">CAD Handles</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-cad-border/70">
+                <tr class="bg-blue-500/15 font-semibold text-white">
+                  <td class="px-3 py-2.5">E-01</td>
+                  <td class="px-3 py-2.5">EV Charger Power Feeder Cable (incl. 2 x 3.5m riser drops)</td>
+                  <td class="px-3 py-2.5 text-center">m</td>
+                  <td class="px-3 py-2.5 text-right text-emerald-300">92.48</td>
+                  <td class="px-3 py-2.5 text-blue-300">=ROUND(SUM(G6:G7),2)</td>
+                  <td class="px-3 py-2.5 text-slate-300">Riser: +2x3.5/run | Waste +5%</td>
+                </tr>
+                <tr class="bg-cad-surface text-slate-300">
+                  <td class="px-3 py-2 text-slate-400">E-01.1</td>
+                  <td class="px-3 py-2 pl-6">- E-POWR (3 Polyline runs — GroundFloor)</td>
+                  <td class="px-3 py-2 text-center">m</td>
+                  <td class="px-3 py-2 text-right">56.18</td>
+                  <td class="px-3 py-2 text-slate-400">=ROUND(((14200+11800+6500)/1000+3*2*3.5)*1.05,2)</td>
+                  <td class="px-3 py-2 text-slate-500">#2A4, #2A5, #2A6</td>
+                </tr>
+                <tr class="bg-cad-surface text-slate-300">
+                  <td class="px-3 py-2 text-slate-400">E-01.2</td>
+                  <td class="px-3 py-2 pl-6">- E-POWR (2 Polyline runs — EV_Bay_A)</td>
+                  <td class="px-3 py-2 text-center">m</td>
+                  <td class="px-3 py-2 text-right">36.30</td>
+                  <td class="px-3 py-2 text-slate-400">=ROUND(((10400+10170)/1000+2*2*3.5)*1.05,2)</td>
+                  <td class="px-3 py-2 text-slate-500">#3B1, #3B2</td>
+                </tr>
+                <tr class="bg-blue-500/15 font-semibold text-white">
+                  <td class="px-3 py-2.5">M-01</td>
+                  <td class="px-3 py-2.5">HVAC Sheet-Metal Ductwork &amp; Chilled Water Routing</td>
+                  <td class="px-3 py-2.5 text-center">m</td>
+                  <td class="px-3 py-2.5 text-right text-emerald-300">68.58</td>
+                  <td class="px-3 py-2.5 text-blue-300">=ROUND(SUM(G9:G9),2)</td>
+                  <td class="px-3 py-2.5 text-slate-300">Waste: +8% fittings</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="grid grid-cols-1 divide-y divide-cad-border border-t border-cad-border bg-cad-card/50 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            <div class="px-5 py-4">
+              <div class="text-xs text-slate-400">Live AutoCAD 2026 Test (A-101 MEP)</div>
+              <div class="mt-1 font-mono text-base font-bold text-emerald-400">$14,780.62 USD / 174.1M VND</div>
+            </div>
+            <div class="px-5 py-4">
+              <div class="text-xs text-slate-400">100% Auditable by Consultants</div>
+              <div class="mt-1 font-mono text-base font-bold text-white">Live FORMULATEXT() + Handles</div>
+            </div>
+            <div class="px-5 py-4">
+              <div class="text-xs text-slate-400">Zero Missing Geometry</div>
+              <div class="mt-1 font-mono text-base font-bold text-white">CT_HIGHLIGHT + Side DB Batch</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 COMMANDS -->
+  <section id="commands" class="py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="max-w-2xl">
+        <p class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">Built for QS, MEP, Civil &amp; EV Engineers</p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">Six Commands That Replace Days of Manual BOQ Measuring</h2>
+      </div>
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="rounded-2xl border border-cad-border bg-cad-surface p-6">
+          <span class="rounded-md bg-emerald-500/15 px-2.5 py-1 font-mono text-xs font-semibold text-emerald-300">CT_TAKEOFF</span>
+          <h3 class="mt-4 text-lg font-bold text-white">Formula-Audited Excel BOQ</h3>
+          <p class="mt-2 text-sm text-slate-400">Exports a 4-sheet styled <code>.xlsx</code> workbook (<code>Summary_BOQ</code>, <code>Takeoff_Breakdown</code>, <code>Block_Schedule</code>, <code>Audit_Log</code>) with live cross-sheet links, riser drops, waste %, and <code>FORMULATEXT()</code>.</p>
+        </div>
+        <div class="rounded-2xl border border-cad-border bg-cad-surface p-6">
+          <span class="rounded-md bg-blue-500/15 px-2.5 py-1 font-mono text-xs font-semibold text-blue-300">CT_BATCH_TAKEOFF (Pro)</span>
+          <h3 class="mt-4 text-lg font-bold text-white">Multi-DWG Consolidated BOQ</h3>
+          <p class="mt-2 text-sm text-slate-400">Point to an entire folder of 20–100+ DWGs. Scans every sheet headlessly via AutoCAD's Side Database and rolls up one consolidated Excel BOQ with per-sheet audit sub-rows.</p>
+        </div>
+        <div class="rounded-2xl border border-cad-border bg-cad-surface p-6">
+          <span class="rounded-md bg-emerald-500/15 px-2.5 py-1 font-mono text-xs font-semibold text-emerald-300">CT_QUICK_MEASURE</span>
+          <h3 class="mt-4 text-lg font-bold text-white">Instant CAD Summary Table</h3>
+          <p class="mt-2 text-sm text-slate-400">Zero-config takeoff by layer &amp; dynamic block printed immediately to the command line—with 1-click insertion as a native AutoCAD Table inside Model Space.</p>
+        </div>
+        <div class="rounded-2xl border border-cad-border bg-cad-surface p-6">
+          <span class="rounded-md bg-emerald-500/15 px-2.5 py-1 font-mono text-xs font-semibold text-emerald-300">CT_RULES_EXPORT</span>
+          <h3 class="mt-4 text-lg font-bold text-white">Starter JSON Rules Generator</h3>
+          <p class="mt-2 text-sm text-slate-400">Reads your drawing's actual layers and blocks to generate a ready-to-edit <code>takeoff-rules.json</code> profile with unit rates, riser drops, and waste percentages.</p>
+        </div>
+        <div class="rounded-2xl border border-cad-border bg-cad-surface p-6">
+          <span class="rounded-md bg-emerald-500/15 px-2.5 py-1 font-mono text-xs font-semibold text-emerald-300">CT_HIGHLIGHT</span>
+          <h3 class="mt-4 text-lg font-bold text-white">Visual Unmatched QA Audit</h3>
+          <p class="mt-2 text-sm text-slate-400">Instantly selects and highlights every curve or block NOT captured by your BOQ rules so you never under-quote a cable run, pipe, or equipment fixture.</p>
+        </div>
+        <div class="rounded-2xl border border-cad-border bg-cad-surface p-6">
+          <span class="rounded-md bg-blue-500/15 px-2.5 py-1 font-mono text-xs font-semibold text-blue-300">CT_ACTIVATE</span>
+          <h3 class="mt-4 text-lg font-bold text-white">Offline Job-Site Licensing</h3>
+          <p class="mt-2 text-sm text-slate-400">Activate once with your Polar license key, work completely offline on site, and transfer PCs anytime with 1-click self-deactivation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="border-t border-cad-border/70 bg-cad-surface/40 py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="text-center">
+        <p class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">One-Time Pricing — Zero Subscription</p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">Pays for Itself on Your Very First Submittal</h2>
+      </div>
+
+      <div class="mt-12 grid gap-6 lg:grid-cols-3">
+        <div class="flex flex-col justify-between rounded-2xl border border-cad-border bg-cad-surface p-7">
+          <div>
+            <h3 class="text-lg font-bold text-white">Lite Edition</h3>
+            <p class="mt-1 text-xs text-slate-400">Test the formula-audited BOQ workflow free</p>
+            <div class="mt-6 flex items-baseline gap-1"><span class="text-4xl font-extrabold text-white">$0</span><span class="text-xs text-slate-400">/ forever</span></div>
+            <ul class="mt-6 space-y-3 text-sm text-slate-300">
+              <li>✓ Active drawing <code>CT_TAKEOFF</code> (up to 5 items / 50 entities)</li>
+              <li>✓ Built-in MEP/EV &amp; VN HSQT presets + AutoByLayer</li>
+              <li>✓ Live Excel <code>FORMULATEXT()</code> audit trail</li>
+              <li>✓ <code>CT_QUICK_MEASURE</code>, <code>CT_RULES_EXPORT</code>, <code>CT_HIGHLIGHT</code></li>
+              <li class="text-slate-500">✕ Multi-DWG headless batch consolidation</li>
+            </ul>
+          </div>
+          <a href="https://buy.polar.sh/polar_cl_BAkMiutlQmoxnOVJB2jfnhdaxfG94HLpCyX0211v87W"
+             data-polar-checkout data-polar-checkout-theme="dark"
+             class="mt-8 inline-flex w-full items-center justify-center rounded-xl border border-cad-border bg-cad-card px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-700/60">Download Lite Free ($0)</a>
+        </div>
+
+        <div class="relative flex flex-col justify-between rounded-2xl border-2 border-emerald-500 bg-cad-surface p-7 shadow-2xl shadow-emerald-600/15">
+          <div class="absolute -top-3.5 right-6 rounded-full bg-emerald-600 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white">Best Value</div>
+          <div>
+            <h3 class="text-lg font-bold text-white">Pro Individual</h3>
+            <p class="mt-1 text-xs text-slate-400">For QS, MEP, Electrical &amp; Civil Engineers</p>
+            <div class="mt-6 flex items-baseline gap-1.5"><span class="text-4xl font-extrabold text-white">$79</span><span class="text-xs text-slate-400">USD one-time</span></div>
+            <ul class="mt-6 space-y-3 text-sm text-slate-200">
+              <li>✓ <strong>Unlimited BOQ items &amp; CAD entities</strong></li>
+              <li>✓ <strong><code>CT_BATCH_TAKEOFF</code></strong> headless multi-DWG consolidation</li>
+              <li>✓ Custom company <code>takeoff-rules.json</code> + unit pricing</li>
+              <li>✓ Dynamic block &amp; attribute schedule extraction</li>
+              <li>✓ <strong>2 PC activations</strong> + offline job-site mode + 14-day refund</li>
+            </ul>
+          </div>
+          <a href="https://buy.polar.sh/polar_cl_cVM9U8pAgGulQUqkmiGbWw8N3CRtN7tZPTCn13MPn1u"
+             data-polar-checkout data-polar-checkout-theme="dark"
+             class="mt-8 inline-flex w-full items-center justify-center rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-600/25 transition hover:bg-emerald-500">Buy Pro Individual — $79</a>
+        </div>
+
+        <div class="flex flex-col justify-between rounded-2xl border border-cad-border bg-cad-surface p-7">
+          <div>
+            <h3 class="text-lg font-bold text-white">Pro Team (5 Seats)</h3>
+            <p class="mt-1 text-xs text-slate-400">For QS departments &amp; MEP/Solar/EV contractors</p>
+            <div class="mt-6 flex items-baseline gap-1.5"><span class="text-4xl font-extrabold text-white">$249</span><span class="text-xs text-slate-400">USD one-time ($49.80/seat)</span></div>
+            <ul class="mt-6 space-y-3 text-sm text-slate-300">
+              <li>✓ Everything in Pro Individual</li>
+              <li>✓ <strong>5 PC activations</strong> under 1 license key</li>
+              <li>✓ Shareable company BOQ JSON standards</li>
+              <li>✓ Official VAT/tax invoice via Polar.sh</li>
+              <li>✓ Priority support &amp; custom rule onboarding</li>
+            </ul>
+          </div>
+          <a href="https://buy.polar.sh/polar_cl_lvzJ78gRylox6N9HtSDHsGJ5wbRVIeiZVS7Uu11cWDc"
+             data-polar-checkout data-polar-checkout-theme="dark"
+             class="mt-8 inline-flex w-full items-center justify-center rounded-xl border border-cad-border bg-cad-card px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-700/60">Buy Team License — $249</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-cad-border/70 py-10 text-xs text-slate-500">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
+      <div>&copy; <span id="year">2026</span> CADTakeoff Pro by Mai Xuân Thuần. Independent AutoCAD plugin — not affiliated with Autodesk, Inc.</div>
+      <div class="flex items-center gap-6">
+        <a href="../" class="transition hover:text-slate-300">CADFlow Suite</a>
+        <a href="mailto:anhthuanvip805@gmail.com" class="transition hover:text-slate-300">anhthuanvip805@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest('a[data-polar-checkout]');
+      if (!link || !window.goatcounter || !window.goatcounter.count) return;
+      var href = link.getAttribute('href') || '';
+      var ev = 'click-ct-checkout';
+      if (href.indexOf('BAkMiutlQmoxnOVJB2jfnhdaxfG94HLpCyX0211v87W') !== -1) ev = 'click-ct-lite-0';
+      else if (href.indexOf('cVM9U8pAgGulQUqkmiGbWw8N3CRtN7tZPTCn13MPn1u') !== -1) ev = 'click-ct-pro-79';
+      else if (href.indexOf('lvzJ78gRylox6N9HtSDHsGJ5wbRVIeiZVS7Uu11cWDc') !== -1) ev = 'click-ct-team-249';
+      window.goatcounter.count({ path: ev, title: 'CADTakeoff Checkout Click: ' + ev, event: true });
+    });
+  </script>
+  <script data-goatcounter="https://cadflow-suite.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -345,6 +345,7 @@ function build() {
   const today = new Date().toISOString().slice(0, 10);
   const urls = [
     { loc: `${BASE_URL}/`, lastmod: today },
+    { loc: `${BASE_URL}/takeoff/`, lastmod: today },
     { loc: `${BASE_URL}/blog/`, lastmod: today },
     ...posts.map((p) => ({ loc: `${BASE_URL}/blog/${p.slug}/`, lastmod: p.date })),
   ];
