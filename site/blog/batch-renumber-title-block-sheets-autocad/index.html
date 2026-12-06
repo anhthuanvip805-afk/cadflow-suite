@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to automatically renumber title blocks in autocad layouts — CADFlow Suite</title>
+  <meta name="description" content="Inserting one new sheet forces engineers to manually edit 30+ sheet number attributes across layouts." />
+  <link rel="canonical" href="https://anhthuanvip805-afk.github.io/cadflow-suite/blog/batch-renumber-title-block-sheets-autocad/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+          colors: { cad: { bg: '#141518', surface: '#1E1F22', card: '#26282D', border: '#34373F', accent: '#2563EB', accentHover: '#1D4ED8' } }
+        }
+      }
+    };
+  </script>
+  <script defer data-auto-init src="https://cdn.jsdelivr.net/npm/@polar-sh/checkout@latest/dist/embed.global.js"></script>
+</head>
+<body class="bg-cad-bg text-slate-100 font-sans antialiased">
+  <header class="sticky top-0 z-50 border-b border-cad-border/80 bg-cad-bg/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <a href="../../index.html" class="flex items-center gap-2.5">
+        <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-cad-accent font-mono text-sm font-bold text-white">CF</div>
+        <span class="text-base font-bold text-white">CADFlow Suite</span>
+      </a>
+      <div class="flex items-center gap-3 text-sm">
+        <a href="../" class="text-slate-300 transition hover:text-white">All Tutorials</a>
+        <a href="https://buy.polar.sh/polar_cl_ZmYEsLtUdXD0iG3YfTDSZEliBLfMzi7gvAoh91e3Gvt" data-polar-checkout data-polar-checkout-theme="dark" class="hidden rounded-lg border border-cad-border bg-cad-surface px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:bg-cad-card sm:inline-flex">Free Lite ($0)</a>
+        <a href="https://buy.polar.sh/polar_cl_ZrtT6HfT7lacoJzq0ZcwlAwER8efMrDjo4kCJ3gnXCZ" data-polar-checkout data-polar-checkout-theme="dark" class="rounded-lg bg-cad-accent px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-cad-accentHover">Get Pro — $39</a>
+      </div>
+    </div>
+  </header>
+  <main class="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
+    
+      <a href="../" class="inline-flex items-center gap-1.5 text-xs font-medium text-blue-400 hover:text-blue-300">← Back to AutoCAD Tutorials</a>
+      <header class="mt-5 border-b border-cad-border pb-6">
+        <div class="flex flex-wrap items-center gap-2"><span class="rounded-md border border-cad-border bg-cad-card px-2 py-0.5 font-mono text-[11px] text-blue-300">AutoCAD</span> <span class="rounded-md border border-cad-border bg-cad-card px-2 py-0.5 font-mono text-[11px] text-blue-300">CAD Automation</span> <span class="rounded-md border border-cad-border bg-cad-card px-2 py-0.5 font-mono text-[11px] text-blue-300">Productivity</span></div>
+        <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">How to automatically renumber title blocks in autocad layouts</h1>
+        <p class="mt-3 text-sm text-slate-400">Inserting one new sheet forces engineers to manually edit 30+ sheet number attributes across layouts.</p>
+        <div class="mt-3 font-mono text-xs text-slate-500">Published 2026-12-03 • AutoCAD 2021–2026</div>
+      </header>
+      <article class="mt-6">
+        <p class="my-4 leading-7 text-slate-300">Inserting a single new detail sheet into the middle of a drawing set often forces engineers to manually edit 30+ sheet number attributes across layouts, breaking sequential numbering and risking costly fabrication errors. Knowing <strong class="font-semibold text-white">how to automatically renumber title blocks in autocad layouts</strong> eliminates this tedious drafting bottleneck entirely. This guide compares the traditional native workflow against an automated plugin solution to streamline your sheet management from AutoCAD 2021 through 2026.</p>
+<h2 class="mt-9 mb-3 text-2xl font-bold tracking-tight text-white">Method 1: The Manual Way in Native AutoCAD</h2>
+<p class="my-4 leading-7 text-slate-300">Handling sheet revisions natively requires navigating layout tabs one by one to edit attribute data inside dynamic blocks or standard title block inserts.</p>
+<ol class="my-4 list-decimal space-y-2 pl-6 text-slate-300">
+<li class="leading-relaxed">Type <code class="rounded bg-cad-card px-1.5 py-0.5 font-mono text-xs text-blue-300 border border-cad-border">LAYOUT</code> on the command line or click on the first layout tab following your inserted sheet.</li>
+<li class="leading-relaxed">Double-click the title block to open the Enhanced Attribute Editor (<code class="rounded bg-cad-card px-1.5 py-0.5 font-mono text-xs text-blue-300 border border-cad-border">EATTEDIT</code>), or select the block and modify the sheet number in the Properties palette (<code class="rounded bg-cad-card px-1.5 py-0.5 font-mono text-xs text-blue-300 border border-cad-border">PROPERTIES</code>).</li>
+<li class="leading-relaxed">Manually type the new sheet number (e.g., changing A-103 to A-104) and click OK.</li>
+<li class="leading-relaxed">Repeat this exact sequence for every subsequent layout tab down the line, then run <code class="rounded bg-cad-card px-1.5 py-0.5 font-mono text-xs text-blue-300 border border-cad-border">REGEN</code> to update any fields referencing the attributes.</li>
+</ol>
+<p class="my-4 leading-7 text-slate-300">While this method requires zero third-party software, it breaks down completely when scaling to 20+ drawings. A single missed layout introduces conflicting sheet numbers into your drawing set, leading to printing errors during batch execution via <code class="rounded bg-cad-card px-1.5 py-0.5 font-mono text-xs text-blue-300 border border-cad-border">PUBLISH</code> or manual PDF generation. Furthermore, native <code class="rounded bg-cad-card px-1.5 py-0.5 font-mono text-xs text-blue-300 border border-cad-border">FIND</code> and <code class="rounded bg-cad-card px-1.5 py-0.5 font-mono text-xs text-blue-300 border border-cad-border">REPLACE</code> commands cannot selectively increment sequential numeric strings inside block attributes across multiple layout tabs without affecting other text elements.</p>
+<h2 class="mt-9 mb-3 text-2xl font-bold tracking-tight text-white">Method 2: Automate It in Seconds with CADFlow Suite</h2>
+<p class="my-4 leading-7 text-slate-300">To bypass the manual attribute-chasing loop, you can streamline your workflow using the <code class="rounded bg-cad-card px-1.5 py-0.5 font-mono text-xs text-blue-300 border border-cad-border">CF_PLOTNUM (Title-Block Numbering &amp; Batch PDF)</code> command from the CADFlow Suite. This tool reads selected layout tabs sequentially, targets specific title block attribute tags, and auto-increments your sheet numbers in a single operation.</p>
+<ol class="my-4 list-decimal space-y-2 pl-6 text-slate-300">
+<li class="leading-relaxed">Type <code class="rounded bg-cad-card px-1.5 py-0.5 font-mono text-xs text-blue-300 border border-cad-border">CF_PLOTNUM</code> in the AutoCAD command line to launch the title block manager dialog.</li>
+<li class="leading-relaxed">Select your target layout range and pick the attribute tag corresponding to your sheet numbers (e.g., <code class="rounded bg-cad-card px-1.5 py-0.5 font-mono text-xs text-blue-300 border border-cad-border">SHEET_NO</code>).</li>
+<li class="leading-relaxed">Define your sorting order (by tab position or custom selection) and input your starting prefix, number, and increment value.</li>
+<li class="leading-relaxed">Click Apply to instantly update all referenced layout title blocks across the entire project file.</li>
+</ol>
+<p class="my-4 leading-7 text-slate-300">The CADFlow Suite Lite Edition covers these core title block renumbering tasks for single multi-sheet drawings at no cost, allowing you to instantly test the command on active projects. Upgrading to CADFlow Pro unlocks advanced batch automation across multi-file sheet sets, custom sorting templates, and direct synchronization with external sheet index tables.</p>
+<h2 class="mt-9 mb-3 text-2xl font-bold tracking-tight text-white">Common Pitfalls to Avoid</h2>
+<ul class="my-4 list-disc space-y-2 pl-6 text-slate-300">
+<li class="leading-relaxed"><strong class="font-semibold text-white">Locked Layers and Attribute Restrictions:</strong> Ensure your title block attributes are not placed on locked layers or restricted by read-only block definitions, which will block <code class="rounded bg-cad-card px-1.5 py-0.5 font-mono text-xs text-blue-300 border border-cad-border">CF_PLOTNUM</code> from writing new values.</li>
+<li class="leading-relaxed"><strong class="font-semibold text-white">Unsynced External References (Xrefs):</strong> If your title block resides inside an Xref rather than a direct block insert, the attribute data cannot be renumbered layout-by-layout without modifying the source drawing file.</li>
+<li class="leading-relaxed"><strong class="font-semibold text-white">Stale Field Data:</strong> After running any automated renumbering routine, always execute a full regeneration using <code class="rounded bg-cad-card px-1.5 py-0.5 font-mono text-xs text-blue-300 border border-cad-border">REGENALL</code> to force view title labels and sheet list tables to sync with the updated attributes.</li>
+</ul>
+<hr class="my-8 border-cad-border" />
+<h3 class="mt-7 mb-3 text-lg font-bold text-white">Ready to Skip the Repetitive Clicks?</h3>
+<ul class="my-4 list-disc space-y-2 pl-6 text-slate-300">
+<li class="leading-relaxed"><strong class="font-semibold text-white">Try Free (Lite Edition):</strong> Handle single drawings immediately with zero setup — <a href="https://buy.polar.sh/polar_cl_ZmYEsLtUdXD0iG3YfTDSZEliBLfMzi7gvAoh91e3Gvt" data-polar-checkout data-polar-checkout-theme="dark" class="text-blue-400 underline decoration-blue-500/50 underline-offset-2 hover:text-blue-300">Download CADFlow Lite ($0)</a></li>
+<li class="leading-relaxed"><strong class="font-semibold text-white">Go Batch (Pro Edition):</strong> Process entire project folders in one click — <a href="https://buy.polar.sh/polar_cl_ZrtT6HfT7lacoJzq0ZcwlAwER8efMrDjo4kCJ3gnXCZ" data-polar-checkout data-polar-checkout-theme="dark" class="text-blue-400 underline decoration-blue-500/50 underline-offset-2 hover:text-blue-300">Get CADFlow Pro ($39 one-time)</a></li>
+</ul>
+      </article>
+      <section class="mt-12 rounded-2xl border border-blue-500/35 bg-gradient-to-br from-blue-600/20 via-cad-surface to-cad-surface p-6 sm:p-8">
+        <div class="font-mono text-xs font-semibold uppercase tracking-wider text-blue-300">AutoCAD 2021–2026 Native .NET Plugin</div>
+        <h2 class="mt-2 text-2xl font-bold text-white">Stop Doing This Manually Before Every Submittal</h2>
+        <p class="mt-2 text-sm leading-relaxed text-slate-300">
+          Install CADFlow Suite once via Autodesk's native <code class="rounded bg-cad-card px-1.5 py-0.5 font-mono text-xs text-blue-300">.bundle</code> installer (zero APPLOAD/NETLOAD). Start with the forever-free Lite Edition ($0) or unlock full batch folder automation with a one-time Pro license.
+        </p>
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+          <a href="https://buy.polar.sh/polar_cl_ZmYEsLtUdXD0iG3YfTDSZEliBLfMzi7gvAoh91e3Gvt" data-polar-checkout data-polar-checkout-theme="dark" class="inline-flex items-center justify-center rounded-xl border border-cad-border bg-cad-card px-5 py-3 text-sm font-semibold text-white transition hover:border-slate-500 hover:bg-slate-700/60">
+            Download Lite Free ($0)
+          </a>
+          <a href="https://buy.polar.sh/polar_cl_ZrtT6HfT7lacoJzq0ZcwlAwER8efMrDjo4kCJ3gnXCZ" data-polar-checkout data-polar-checkout-theme="dark" class="inline-flex items-center justify-center rounded-xl bg-cad-accent px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition hover:bg-cad-accentHover">
+            Unlock Batch Pro — $39 Once
+          </a>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-xs text-slate-400">
+          <span>✓ One-time payment (2 PCs)</span>
+          <span>✓ Works 100% offline</span>
+          <span>✓ 14-day full refund</span>
+        </div>
+      </section>
+    
+  </main>
+  <footer class="border-t border-cad-border/70 py-8 text-center text-xs text-slate-500">
+    &copy; 2026 CADFlow Suite • <a href="../../index.html" class="hover:text-slate-300">Home</a> • <a href="../" class="hover:text-slate-300">AutoCAD Tutorials</a>
+  </footer>
+  <script>
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest('a[data-polar-checkout]');
+      if (!link || !window.goatcounter || !window.goatcounter.count) return;
+      var href = link.getAttribute('href') || '';
+      var ev = 'click-checkout';
+      if (href.indexOf('ZmYEsLtUdXD0iG3YfTDSZEliBLfMzi7gvAoh91e3Gvt') !== -1) ev = 'click-lite-0';
+      else if (href.indexOf('ZrtT6HfT7lacoJzq0ZcwlAwER8efMrDjo4kCJ3gnXCZ') !== -1) ev = 'click-pro-39';
+      else if (href.indexOf('JQWLoF5D9Bk1NJIxOUCNAeVLumMOkR6aWLra60vBNGG') !== -1) ev = 'click-team-129';
+      window.goatcounter.count({ path: ev, title: 'Blog Checkout Click: ' + ev, event: true });
+    });
+  </script>
+  <script data-goatcounter="https://cadflow-suite.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
