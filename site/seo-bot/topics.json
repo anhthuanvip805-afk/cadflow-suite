@@ -47,7 +47,9 @@
     "keyword": "remove zero length lines and empty text objects in autocad",
     "pain_point": "Invisible empty DBText/MText and zero-length lines clutter selection sets and prevent layers from purging.",
     "cadflow_feature": "CF_CLEAN (Junk Entity Scrubber)",
-    "status": "pending"
+    "status": "drafted",
+    "drafted_date": "2026-12-31",
+    "model_used": "gemini-3.5-flash-lite"
   },
   {
     "slug": "export-autocad-table-to-excel-xlsx-fast",
